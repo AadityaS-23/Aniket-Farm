@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Aniket Farmhouse — Pool, Garden &amp; Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light;
+    --green:#38452E;
+    --green-deep:#28331F;
+    --moss:#5C6B45;
+    --cream:#EEE7D6;
+    --cream-2:#E7DECB;
+    --sand:#F6F1E6;
+    --bark:#2C2417;
+    --bark-soft:#6B6150;
+    --honey:#CE9A4A;
+    --honey-deep:#A9772F;
+    --clay:#B5633C;
+    --line:rgba(44,36,23,.14);
+    --line-light:rgba(246,241,230,.18);
+    --sp-pad: env(safe-area-inset-top,0px);
+    --sp-bottom: env(safe-area-inset-bottom,0px);
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --f-display:'Fraunces',Georgia,serif;
+    --f-body:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(72px + var(--sp-pad));background:var(--cream);}
+  body{margin:0;background:var(--cream);color:var(--bark);font-family:var(--f-body);font-size:17px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:var(--sp-bottom);}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sp-pad);background:var(--green);z-index:60;}
+  h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;}
+  p{margin:0 0 1.1em;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--honey);color:var(--green-deep);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{font-size:.82rem;letter-spacing:.02em;color:var(--honey-deep);font-weight:600;margin:0 0 .9rem;display:flex;align-items:center;gap:.6rem;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--honey);display:inline-block;}
+
+  header.nav{position:fixed;top:var(--sp-pad);left:0;right:0;z-index:50;height:72px;display:flex;align-items:center;transition:background .35s var(--ease),box-shadow .35s var(--ease);}
+  header.nav.solid{background:rgba(40,51,31,.93);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-light);}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;}
+  .brand{display:flex;align-items:center;gap:.7rem;color:var(--cream);}
+  .brand .mark{width:44px;height:44px;flex:none;object-fit:contain;}
+  .brand .name{font-family:var(--f-display);font-size:1.3rem;font-weight:500;letter-spacing:.01em;line-height:1;}
+  .brand .name small{display:block;font-family:var(--f-body);font-size:.56rem;font-weight:600;letter-spacing:.3em;color:var(--honey);margin-top:3px;text-transform:uppercase;}
+  nav.links{display:flex;align-items:center;gap:2px;}
+  nav.links a{color:var(--cream);opacity:.82;font-size:.96rem;font-weight:500;padding:.55rem .9rem;border-radius:2px;position:relative;transition:opacity .2s;}
+  nav.links a:hover{opacity:1;}
+  nav.links a.active{opacity:1;}
+  nav.links a.active::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.32rem;height:1.5px;background:var(--honey);}
+  .nav-auth{display:flex;align-items:center;gap:.5rem;margin-left:.8rem;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:3px;font-weight:600;font-size:.96rem;padding:.72rem 1.3rem;transition:background .22s var(--ease),color .22s,border-color .22s;white-space:nowrap;}
+  .btn-primary{background:var(--honey);color:var(--green-deep);}
+  .btn-primary:hover{background:var(--cream);}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--line-light);}
+  .btn-ghost:hover{border-color:var(--honey);color:var(--honey);}
+  .btn-dark{background:var(--green);color:var(--cream);}
+  .btn-dark:hover{background:var(--honey);color:var(--green-deep);}
+  .btn-outline{background:transparent;color:var(--bark);border:1px solid var(--bark);}
+  .btn-outline:hover{background:var(--bark);color:var(--cream);}
+  .btn-block{width:100%;}
+  .btn-lg{padding:.9rem 1.7rem;font-size:1.02rem;}
+  .btn[disabled]{opacity:.55;pointer-events:none;}
+  .menu-toggle{display:none;background:transparent;border:1px solid var(--line-light);border-radius:3px;padding:.5rem;color:var(--cream);}
+
+  .view{display:none;}
+  .view.active{display:block;animation:viewin .5s var(--ease);}
+  @keyframes viewin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--green-deep);}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0;}
+  .hero-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(to top, rgba(29,37,22,.88) 0%, rgba(29,37,22,.42) 38%, rgba(29,37,22,.12) 66%);}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(3rem,9vh,7rem);padding-top:calc(100px + var(--sp-pad));}
+  .hero h1{color:var(--cream);font-size:clamp(2.7rem,7vw,5.6rem);max-width:16ch;letter-spacing:-.02em;}
+  .hero h1 em{font-style:italic;font-weight:400;}
+  .hero .lede{color:rgba(246,241,230,.88);font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:48ch;margin:1.5rem 0 2.2rem;line-height:1.55;}
+  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;}
+  .hero-meta{display:flex;gap:2.4rem;margin-top:3.2rem;flex-wrap:wrap;color:rgba(246,241,230,.72);}
+  .hero-meta div span{display:block;font-family:var(--f-display);font-size:1.55rem;color:var(--cream);line-height:1;}
+  .hero-meta div small{font-size:.82rem;letter-spacing:.02em;}
+
+  section.band{padding:clamp(4.5rem,10vw,8rem) 0;}
+  .band.dark{background:var(--green);color:var(--cream);}
+  .band.dark .eyebrow{color:var(--honey);}
+  .band.dark h2{color:var(--cream);}
+  .band.dark p{color:rgba(246,241,230,.8);}
+  .lead-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;}
+  .section-h{font-size:clamp(2rem,4.2vw,3.2rem);max-width:17ch;margin-bottom:1.3rem;}
+  .prose{max-width:60ch;color:var(--bark-soft);font-size:1.08rem;line-height:1.75;}
+  .band.dark .prose{color:rgba(246,241,230,.8);}
+  figure.ph{margin:0;position:relative;border-radius:5px;overflow:hidden;aspect-ratio:4/5;background:var(--green);}
+  figure.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  figure.ph .ph-tag{position:absolute;left:12px;bottom:12px;z-index:2;font-size:.68rem;letter-spacing:.1em;font-weight:600;text-transform:uppercase;color:rgba(246,241,230,.92);background:rgba(29,37,22,.5);backdrop-filter:blur(3px);padding:.3rem .55rem;border-radius:2px;}
+  .amen{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-top:2.5rem;}
+  .amen .cell{background:var(--sand);padding:2rem 1.6rem;}
+  .band.dark .amen{background:var(--line-light);border-color:var(--line-light);}
+  .band.dark .amen .cell{background:var(--green-deep);}
+  .amen .cell svg{width:26px;height:26px;color:var(--honey);margin-bottom:1rem;}
+  .amen .cell h4{font-size:1.15rem;margin-bottom:.4rem;}
+  .amen .cell p{font-size:.95rem;color:var(--bark-soft);margin:0;}
+  .band.dark .amen .cell p{color:rgba(246,241,230,.72);}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px;margin-top:3rem;}
+  .gallery figure{margin:0;position:relative;border-radius:5px;overflow:hidden;background:var(--green);}
+  .gallery figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .gallery .tall{grid-row:span 2;}
+  .gallery .wide{grid-column:span 2;}
+  .gallery .ph-tag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,241,230,.92);background:rgba(29,37,22,.5);padding:.25rem .5rem;border-radius:2px;font-weight:600;}
+
+  .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:3rem;align-items:stretch;}
+  .tier{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:2.4rem 2rem;display:flex;flex-direction:column;}
+  .tier.feature{background:var(--green);color:var(--cream);border-color:var(--green);position:relative;box-shadow:0 24px 60px -32px rgba(29,37,22,.6);}
+  .tier .tier-name{font-family:var(--f-display);font-size:1.5rem;margin-bottom:.3rem;}
+  .tier .tier-sub{font-size:.92rem;color:var(--bark-soft);margin-bottom:1.6rem;}
+  .tier.feature .tier-sub{color:rgba(246,241,230,.75);}
+  .tier .price{font-family:var(--f-display);font-size:2.6rem;line-height:1;margin-bottom:.2rem;}
+  .tier .price small{font-family:var(--f-body);font-size:.9rem;font-weight:500;color:var(--bark-soft);}
+  .tier.feature .price small{color:rgba(246,241,230,.75);}
+  .tier ul{list-style:none;margin:1.8rem 0;padding:0;flex:1;}
+  .tier li{display:flex;gap:.7rem;padding:.55rem 0;font-size:.98rem;border-bottom:1px solid var(--line);}
+  .tier.feature li{border-color:var(--line-light);}
+  .tier li svg{width:17px;height:17px;flex:none;color:var(--honey);margin-top:3px;}
+  .badge{position:absolute;top:-12px;right:22px;background:var(--honey);color:var(--green-deep);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .7rem;border-radius:3px;}
+  .fineprint{margin-top:2.5rem;font-size:.9rem;color:var(--bark-soft);max-width:66ch;}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);}
+  .contact-info .ci-item{padding:1.4rem 0;border-bottom:1px solid var(--line-light);}
+  .contact-info .ci-item h4{font-family:var(--f-body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);margin-bottom:.4rem;font-weight:600;}
+  .contact-info .ci-item p{font-size:1.1rem;color:var(--cream);margin:0;}
+  .contact-info .ci-item a{color:var(--cream);border-bottom:1px solid rgba(206,154,74,.5);}
+  .contact-info .ci-item a:hover{color:var(--honey);}
+  .map-ph{margin-top:2rem;border-radius:5px;overflow:hidden;aspect-ratio:16/7;position:relative;background:var(--green-deep);}
+  .map-ph svg{position:absolute;inset:0;width:100%;height:100%;}
+  .map-ph span{position:absolute;left:14px;bottom:12px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,241,230,.72);font-weight:600;}
+
+  .field{margin-bottom:1.15rem;}
+  .field label{display:block;font-size:.84rem;font-weight:600;letter-spacing:.02em;margin-bottom:.4rem;color:var(--bark);}
+  .band.dark .field label{color:var(--cream);}
+  .field input,.field select,.field textarea{width:100%;padding:.8rem .95rem;border:1px solid var(--line);border-radius:4px;background:var(--sand);color:var(--bark);font-family:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--honey);box-shadow:0 0 0 3px rgba(206,154,74,.2);}
+  .field .err{color:#9C3B22;font-size:.82rem;margin-top:.35rem;display:none;}
+  .field.invalid input,.field.invalid select{border-color:#9C3B22;}
+  .field.invalid .err{display:block;}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+  .auth-wrap{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;}
+  .auth-visual{position:relative;background:var(--green-deep) center/cover no-repeat;overflow:hidden;}
+  .auth-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(29,37,22,.9), rgba(29,37,22,.25) 55%, rgba(29,37,22,.4));}
+  .auth-visual .av-copy{position:absolute;z-index:2;left:48px;bottom:48px;right:48px;color:var(--cream);}
+  .auth-visual .av-copy h3{font-size:2rem;max-width:15ch;margin-bottom:.6rem;}
+  .auth-visual .av-copy p{color:rgba(246,241,230,.8);max-width:40ch;margin:0;}
+  .auth-form{display:flex;align-items:center;justify-content:center;padding:calc(90px + var(--sp-pad)) 28px 60px;background:var(--cream);}
+  .auth-card{width:100%;max-width:400px;}
+  .auth-card h2{font-size:2.1rem;margin-bottom:.4rem;}
+  .auth-card .sub{color:var(--bark-soft);margin-bottom:2rem;}
+  .auth-alt{margin-top:1.6rem;font-size:.95rem;color:var(--bark-soft);text-align:center;}
+  .auth-alt a{color:var(--honey-deep);font-weight:600;}
+  .link-row{display:flex;justify-content:flex-end;margin:-.4rem 0 1.2rem;}
+  .link-row a{font-size:.88rem;color:var(--honey-deep);font-weight:600;}
+  .demo-note{background:var(--sand);border:1px dashed var(--line);border-radius:5px;padding:1rem 1.1rem;margin-bottom:1.6rem;font-size:.86rem;color:var(--bark-soft);}
+  .demo-note b{color:var(--bark);}
+  .notice{padding:.85rem 1rem;border-radius:4px;font-size:.92rem;margin-bottom:1.3rem;display:none;}
+  .notice.ok{display:block;background:rgba(92,107,69,.16);color:#3B4A2B;border:1px solid rgba(92,107,69,.32);}
+  .notice.bad{display:block;background:rgba(156,59,34,.1);color:#80301C;border:1px solid rgba(156,59,34,.25);}
+  .notice.info{display:block;background:rgba(206,154,74,.14);color:#7A5A22;border:1px solid rgba(206,154,74,.3);}
+
+  .page-head{padding:calc(118px + var(--sp-pad)) 0 0;}
+  .page-head .eyebrow{color:var(--honey);}
+  .page-head h1{color:var(--cream);font-size:clamp(2.2rem,5vw,3.4rem);}
+  .page-head.on-dark{background:var(--green);}
+  .book-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:clamp(2rem,5vw,4rem);margin-top:3rem;align-items:start;}
+  .book-form{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:2.2rem;}
+  .summary{background:var(--green);color:var(--cream);border-radius:6px;padding:2rem;position:sticky;top:calc(90px + var(--sp-pad));}
+  .summary h3{font-size:1.3rem;margin-bottom:1.2rem;}
+  .summary .srow{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line-light);font-size:.96rem;color:rgba(246,241,230,.85);}
+  .summary .srow strong{color:var(--cream);font-weight:600;}
+  .summary .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.3rem;}
+  .summary .total span{font-family:var(--f-display);font-size:2rem;}
+
+  .admin-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.5rem;}
+  .stat{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:1.6rem;}
+  .stat .n{font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--green);}
+  .stat .l{font-size:.88rem;color:var(--bark-soft);margin-top:.5rem;}
+  .stat .d{font-size:.8rem;color:var(--honey-deep);font-weight:600;margin-top:.3rem;}
+  .panel{background:var(--sand);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .panel-head{padding:1.3rem 1.6rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+  .panel-head h3{font-size:1.25rem;}
+  table{width:100%;border-collapse:collapse;}
+  th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bark-soft);font-weight:600;padding:.9rem 1.6rem;border-bottom:1px solid var(--line);}
+  td{padding:1rem 1.6rem;border-bottom:1px solid var(--line);font-size:.95rem;}
+  tr:last-child td{border-bottom:none;}
+  .pill{font-size:.78rem;font-weight:600;padding:.25rem .65rem;border-radius:20px;}
+  .pill.confirmed{background:rgba(92,107,69,.18);color:#3B4A2B;}
+  .pill.pending{background:rgba(206,154,74,.2);color:var(--honey-deep);}
+  .pill.new{background:rgba(44,36,23,.1);color:var(--bark);}
+
+  footer.site{background:var(--green-deep);color:var(--cream);padding:clamp(3.5rem,7vw,5rem) 0 2.5rem;}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line-light);}
+  .foot-top .brand{margin-bottom:1rem;}
+  .foot-top p{color:rgba(246,241,230,.72);max-width:34ch;font-size:.96rem;}
+  .foot-col h5{font-family:var(--f-body);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);margin:0 0 1rem;font-weight:600;}
+  .foot-col a{display:block;color:rgba(246,241,230,.8);padding:.3rem 0;font-size:.96rem;}
+  .foot-col a:hover{color:var(--honey);}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:2rem;color:rgba(246,241,230,.5);font-size:.86rem;}
+
+  .center-narrow{max-width:720px;}
+  .mt-cta{margin-top:2.4rem;}
+
+  @media (max-width:980px){
+    .lead-row,.contact-grid,.book-grid{grid-template-columns:1fr;}
+    .tiers{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .auth-wrap{grid-template-columns:1fr;}
+    .auth-visual{display:none;}
+    .foot-top{grid-template-columns:1fr;gap:2.2rem;}
+    .amen{grid-template-columns:1fr;}
+    .summary{position:static;}
+    .lead-row figure.ph{max-width:460px;}
+  }
+  @media (max-width:760px){
+    nav.links,.nav-auth{display:none;}
+    .menu-toggle{display:inline-flex;}
+    header.nav.open nav.links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(40,51,31,.98);padding:1rem 28px 1.4rem;gap:0;}
+    header.nav.open nav.links a{padding:.9rem 0;border-bottom:1px solid var(--line-light);width:100%;}
+    header.nav.open .nav-auth{display:flex;position:absolute;top:72px;left:0;right:0;transform:translateY(100%);padding:1rem 28px;background:rgba(40,51,31,.98);border-top:1px solid var(--line-light);}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .row-2{grid-template-columns:1fr;}
+    .hero-meta{gap:1.6rem;}
+    table{display:block;overflow-x:auto;white-space:nowrap;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" data-link>
+      <img class="mark" data-img="logo" alt="Aniket Farmhouse logo" />
+      <span class="name">Aniket Farmhouse<small>Pool · Garden · Stay</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#overview" data-link>Overview</a>
+      <a href="#pricing" data-link>Pricing &amp; Packages</a>
+      <a href="#contact" data-link>Contact</a>
+      <a href="#book" data-link data-auth="client">Book a Stay</a>
+      <a href="#admin" data-link data-auth="admin">Dashboard</a>
+    </nav>
+    <div class="nav-auth" id="navAuth"></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <img class="hero-photo" data-img="b" alt="Aniket Farmhouse pool and garden by day" />
+    <div class="hero-veil"></div>
+    <div class="hero-inner">
+      <div class="wrap">
+        <h1>A pool, old trees, and the whole place <em>yours</em>.</h1>
+        <p class="lede">Aniket Farmhouse is a green plot you take over for a day or a night — swim in the afternoon, gather under string-lit trees after dark, and bring your whole group along.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#book" data-link>Book the farmhouse</a>
+          <a class="btn btn-ghost btn-lg" href="#overview" data-link>See the place</a>
+        </div>
+        <div class="hero-meta">
+          <div><span>Pool</span><small>a proper swimming pool</small></div>
+          <div><span>Garden</span><small>mango trees &amp; string lights</small></div>
+          <div><span>Groups</span><small>take the whole place</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap lead-row">
+      <div>
+        <p class="eyebrow">The idea</p>
+        <h2 class="section-h">A green farm you take over, for a day or a night.</h2>
+        <p class="prose">A swimming pool sits in the middle, mango and palm trees all around, and there's room for the whole group to spread out. Come for a swim in the afternoon; stay for a string-lit dinner under the trees.</p>
+        <p class="prose">The comforts are simple and real — air-conditioned rooms, a big living space with a bar, a sound system for the evening, and a caretaker who keeps it all running.</p>
+      </div>
+      <figure class="ph"><img data-img="i" alt="Garden with mango trees and paved deck by day" /><span class="ph-tag">Under the mango trees</span></figure>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">The feel</p>
+      <h2 class="section-h">Green, warm, and easy — right through the night.</h2>
+      <div class="amen">
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20l5-9 4 5 3-6 6 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><h4>Wrapped in trees</h4><p>Mango, palm and old shade trees on every side, with a dog who'll probably say hello.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><h4>A pool at the centre</h4><p>Cool off through the afternoon on a wide paved deck with chairs all around.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.4L12 20l-5 2.2 1-5.4-4-4 5.5-.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><h4>Alive after dark</h4><p>String lights, a neon sign, music and long tables when the sun goes down.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap lead-row">
+      <figure class="ph"><img data-img="d" alt="Farmhouse exterior lit up at night" /><span class="ph-tag">Evenings at the farm</span></figure>
+      <div>
+        <p class="eyebrow">Staying with us</p>
+        <h2 class="section-h">One farmhouse. A day, or a night.</h2>
+        <p class="prose">Drop in for a day by the pool, or stay the night with the rooms and the garden. Either way the whole place is yours — when you're here, it's just your group.</p>
+        <a class="btn btn-outline btn-lg mt-cta" href="#pricing" data-link>View packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap center-narrow" style="text-align:center;margin-inline:auto;">
+      <p class="eyebrow" style="justify-content:center;">Come over</p>
+      <h2 class="section-h" style="max-width:none;margin-inline:auto;">Tell us your dates and we'll hold the farm.</h2>
+      <p class="prose" style="margin-inline:auto;">Share when you'd like to come and how many of you there are. We'll confirm availability and send directions.</p>
+      <div class="hero-cta mt-cta" style="justify-content:center;">
+        <a class="btn btn-primary btn-lg" href="#contact" data-link>Plan your visit</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- OVERVIEW -->
+<section class="view" id="view-overview">
+  <div class="page-head on-dark">
+    <div class="wrap">
+      <p class="eyebrow">Overview</p>
+      <h1>The pool, the rooms, and the garden after dark.</h1>
+      <p class="prose" style="color:rgba(246,241,230,.82);padding-bottom:2.5rem;">A full look at what Aniket Farmhouse is, and what you get when you book it.</p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap lead-row">
+      <div>
+        <p class="eyebrow">Indoors</p>
+        <h2 class="section-h">A big open living room, and a bar in the corner.</h2>
+        <p class="prose">High ceilings, sofas, a round table, and a bar shelf stocked and ready. It's the room everyone drifts back to between a swim and dinner.</p>
+        <p class="prose">Step straight out from here to the pool deck and the garden beyond.</p>
+      </div>
+      <figure class="ph"><img data-img="f" alt="Open living room with sofa and bar" /><span class="ph-tag">The living room</span></figure>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">What's here</p>
+      <h2 class="section-h">Everything a group needs to settle in.</h2>
+      <div class="amen">
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><h4>Private swimming pool</h4><p>A full-size pool with a paved deck and plenty of seating around it.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11h16M6 11V7a6 6 0 0112 0v4M8 11v8M16 11v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><h4>Living room &amp; bar</h4><p>A large indoor space with sofas, a table and a stocked bar shelf.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12V6a2 2 0 012-2h10a2 2 0 012 2v6M4 12h16v5a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5"/></svg><h4>AC bedrooms</h4><p>Simple, comfortable rooms with air-conditioning and large windows.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.4L12 20l-5 2.2 1-5.4-4-4 5.5-.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><h4>String-lit garden</h4><p>Fairy lights, a neon sign and long tables under the trees after dark.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><h4>Music &amp; bonfire</h4><p>Bring the speaker out, light a fire, and let the evening run late.</p></div>
+        <div class="cell"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5"/></svg><h4>Groups &amp; pets welcome</h4><p>Room to park, to gather, and to bring the whole family or crew — the resident beagle included.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">A look around</p>
+      <h2 class="section-h">A few shots from the farm.</h2>
+      <div class="gallery">
+        <figure class="tall"><img data-img="b" alt="The pool by day" /><span class="ph-tag">The pool</span></figure>
+        <figure class="wide"><img data-img="c" alt="String lights and tables at night" /><span class="ph-tag">Evenings, lit up</span></figure>
+        <figure><img data-img="e" alt="A bedroom" /><span class="ph-tag">The rooms</span></figure>
+        <figure><img data-img="i" alt="Garden by day" /><span class="ph-tag">Under the trees</span></figure>
+        <figure class="wide"><img data-img="d" alt="Exterior at night" /><span class="ph-tag">After dark</span></figure>
+        <figure><img data-img="f" alt="Living room indoors" /><span class="ph-tag">Indoors</span></figure>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- PRICING -->
+<section class="view" id="view-pricing">
+  <div class="page-head on-dark">
+    <div class="wrap">
+      <p class="eyebrow">Pricing &amp; Packages</p>
+      <h1>Exclusive use, always. Pick how long.</h1>
+      <p class="prose" style="color:rgba(246,241,230,.82);padding-bottom:2.5rem;">Every booking is the whole farmhouse — no shared spaces, no other groups. Rates below are placeholders; your real prices go in here.</p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-name">Day Out</div>
+          <div class="tier-sub">A single day, up to 15 guests</div>
+          <div class="price">₹6,000<small> / day</small></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swimming pool access</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Garden, seating &amp; shade</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Parking on site</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No overnight — one day per booking</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#book" data-link data-pkg="Day Out" data-rate="6000">Choose Day Out</a>
+        </div>
+
+        <div class="tier feature">
+          <span class="badge">Most booked</span>
+          <div class="tier-name">Overnight Stay</div>
+          <div class="tier-sub">Rooms + pool + evening, up to 15 guests</div>
+          <div class="price">₹12,000<small> / night</small></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Day Out</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AC bedrooms &amp; living room</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>String-lit garden &amp; bonfire</li>
+            <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Music system for the evening</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#book" data-link data-pkg="Overnight Stay" data-rate="12000">Choose Overnight</a>
+        </div>
+      </div>
+      <p class="fineprint">Rates and guest limits above are placeholder demo figures — replace them with your real numbers. Day Out is a single-day booking; Overnight is charged per night. A deposit holds your dates; the balance is due on arrival.</p>
+    </div>
+  </section>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact">
+  <section class="band dark" style="padding-top:calc(118px + var(--sp-pad));">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 class="section-h" style="font-size:clamp(2.2rem,5vw,3.4rem);color:var(--cream);">Tell us when you're coming over.</h1>
+      <div class="contact-grid" style="margin-top:3rem;">
+        <div class="contact-info">
+          <div class="ci-item"><h4>Where we are</h4><p>Aniket Farm<br/><span style="opacity:.7;font-size:.95rem;">Chongoan, Rahtoli, Badlapur (West), Maharashtra</span></p></div>
+          <div class="ci-item"><h4>Speak to</h4><p>Aniket Patil &nbsp;·&nbsp; <a href="tel:+919309973567">+91 93099 73567</a></p></div>
+          <div class="ci-item"><h4>WhatsApp</h4><p><a href="https://wa.me/919309973567" target="_blank" rel="noopener">Message us on WhatsApp</a></p></div>
+          <div class="ci-item"><h4>Instagram</h4><p><a href="https://www.instagram.com/aniket_farms/" target="_blank" rel="noopener">@aniket_farms</a></p></div>
+          <div class="ci-item"><h4>Best time to reach</h4><p>9am – 9pm, any day</p></div>
+          <a class="map-ph" href="https://maps.app.goo.gl/VpCpwNMfviMZ8iHz9" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+            <svg viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="700" height="300" fill="#1D2516"/>
+              <path d="M0 200 Q180 120 360 190 T700 150" stroke="#5C6B45" stroke-width="2" fill="none" opacity=".6"/>
+              <path d="M100 300 L100 60" stroke="#CE9A4A" stroke-width="1" stroke-dasharray="4 6" opacity=".5"/>
+              <circle cx="360" cy="150" r="7" fill="#CE9A4A"/>
+              <circle cx="360" cy="150" r="16" fill="none" stroke="#CE9A4A" stroke-width="1" opacity=".5"/>
+            </svg>
+            <span>Open in Google Maps →</span>
+          </a>
+        </div>
+        <div>
+          <div class="notice" id="contactNotice"></div>
+          <div class="book-form" style="background:var(--green-deep);border-color:var(--line-light);">
+            <div class="field"><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"/><div class="err">Please enter your name.</div></div>
+            <div class="row-2">
+              <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" placeholder="you@email.com"/><div class="err">Enter a valid email.</div></div>
+              <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" placeholder="10-digit number"/><div class="err">Enter a valid phone number.</div></div>
+            </div>
+            <div class="field"><label for="c-msg">When are you thinking of coming, and how many?</label><textarea id="c-msg" placeholder="Rough dates, guest count, day visit or overnight."></textarea><div class="err">Tell us a little about your visit.</div></div>
+            <button class="btn btn-primary btn-block btn-lg" id="contactSubmit">Send enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- LOGIN -->
+<section class="view" id="view-login">
+  <div class="auth-wrap">
+    <div class="auth-visual" data-bg="g">
+      <div class="av-copy"><h3>Welcome back.</h3><p>Sign in to manage your booking and hold your dates at the farm.</p></div>
+    </div>
+    <div class="auth-form">
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <p class="sub">Access your bookings and reserve your dates.</p>
+        <div class="demo-note" id="loginModeNote">
+          <b>Demo mode</b> — no Google Sheet connected yet, so this login is simulated in the browser.<br/>
+          Admin: <b>admin@aniketfarm.demo</b> / <b>demo1234</b> &nbsp;·&nbsp; Guest: <b>guest@aniketfarm.demo</b> / <b>demo1234</b>
+        </div>
+        <div class="notice" id="loginNotice"></div>
+        <div id="loginForm">
+          <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" placeholder="you@email.com"/><div class="err">Enter a valid email.</div></div>
+          <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" placeholder="Your password"/><div class="err">Enter your password.</div></div>
+          <div class="link-row"><a href="#" id="forgotLink">Forgot password?</a></div>
+          <button class="btn btn-dark btn-block btn-lg" id="loginSubmit">Sign in</button>
+        </div>
+        <div id="forgotPanel" style="display:none;">
+          <div class="field"><label for="f-email">Email on your account</label><input id="f-email" type="email" placeholder="you@email.com"/><div class="err">Enter a valid email.</div></div>
+          <button class="btn btn-dark btn-block btn-lg" id="forgotSubmit">Send reset link</button>
+          <div class="auth-alt"><a href="#" id="backToLogin">← Back to sign in</a></div>
+        </div>
+        <p class="auth-alt">New here? <a href="#signup" data-link>Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="view" id="view-signup">
+  <div class="auth-wrap">
+    <div class="auth-visual" data-bg="h">
+      <div class="av-copy"><h3>Your spot by the pool.</h3><p>Create an account to book the farmhouse and keep your stays in one place.</p></div>
+    </div>
+    <div class="auth-form">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="sub">A minute now, then the dates are yours to hold.</p>
+        <div class="demo-note" id="signupModeNote"><b>Demo mode</b> — until a Google Sheet is connected, your details stay in this browser session only and clear on refresh.</div>
+        <div class="notice" id="signupNotice"></div>
+        <div class="field"><label for="s-name">Full name</label><input id="s-name" type="text" placeholder="Your name"/><div class="err">Please enter your name.</div></div>
+        <div class="field"><label for="s-phone">Phone number</label><input id="s-phone" type="tel" placeholder="10-digit mobile number"/><div class="err">Enter a valid 10-digit number.</div></div>
+        <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" placeholder="you@email.com"/><div class="err">Enter a valid email.</div></div>
+        <div class="field"><label for="s-pass">Password</label><input id="s-pass" type="password" placeholder="At least 8 characters"/><div class="err">Use at least 8 characters.</div></div>
+        <button class="btn btn-dark btn-block btn-lg" id="signupSubmit">Create account</button>
+        <p class="auth-alt">Already have an account? <a href="#login" data-link>Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="view-book">
+  <div class="page-head on-dark">
+    <div class="wrap"><p class="eyebrow">Book a stay</p><h1>Hold your dates at Aniket Farmhouse.</h1></div>
+  </div>
+  <section class="band">
+    <div class="wrap">
+      <div class="notice" id="bookNotice"></div>
+      <div class="book-grid">
+        <div class="book-form">
+          <div class="field" style="margin-bottom:1.15rem;"><label for="b-pkg">Package</label>
+            <select id="b-pkg">
+              <option value="Day Out|6000">Day Out — ₹6,000 / day (single day)</option>
+              <option value="Overnight Stay|12000" selected>Overnight Stay — ₹12,000 / night</option>
+            </select>
+          </div>
+          <div class="row-2" id="dateRow">
+            <div class="field" id="inField"><label for="b-in" id="inLabel">Check in</label><input id="b-in" type="date"/><div class="err">Pick a date.</div></div>
+            <div class="field" id="coField"><label for="b-out">Check out</label><input id="b-out" type="date"/><div class="err">Pick a later departure date.</div></div>
+          </div>
+          <div class="field"><label for="b-guests">Guests</label><input id="b-guests" type="number" min="1" max="30" value="8"/><div class="err">Up to 30 guests.</div></div>
+          <div class="field"><label for="b-notes">Anything we should prepare for?</label><textarea id="b-notes" placeholder="A birthday, a function, early arrival, food — tell us here."></textarea></div>
+          <button class="btn btn-primary btn-block btn-lg" id="bookSubmit">Request booking</button>
+        </div>
+        <div class="summary">
+          <h3>Your booking</h3>
+          <div class="srow"><span>Guest</span><strong id="sum-guest">—</strong></div>
+          <div class="srow"><span>Package</span><strong id="sum-pkg">Overnight Stay</strong></div>
+          <div class="srow"><span id="sum-row-label">Nights</span><strong id="sum-nights">—</strong></div>
+          <div class="srow"><span>Rate</span><strong id="sum-rate">₹12,000 / night</strong></div>
+          <div class="total"><span style="font-family:var(--f-body);font-size:.95rem;color:rgba(246,241,230,.82);">Estimated total</span><span id="sum-total">—</span></div>
+          <p style="font-size:.82rem;color:rgba(246,241,230,.62);margin:1.2rem 0 0;">Estimate only. A deposit and confirmation follow after we receive your request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="view-admin">
+  <div class="page-head on-dark">
+    <div class="wrap"><p class="eyebrow">Admin</p><h1>Aniket Farmhouse control desk.</h1></div>
+  </div>
+  <section class="band">
+    <div class="wrap">
+      <div class="admin-head"><div><p class="prose" style="margin:0;">Every booking, guest, and enquiry in one place. <span style="color:var(--honey-deep);font-weight:600;">Demo data — your live data will come from the connected Google Sheet.</span></p></div></div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="st-bookings">5</div><div class="l">Bookings this month</div><div class="d">+2 vs last</div></div>
+        <div class="stat"><div class="n">64%</div><div class="l">Occupancy</div><div class="d">19 of 30 nights</div></div>
+        <div class="stat"><div class="n" id="st-arrivals">3</div><div class="l">Upcoming arrivals</div><div class="d">next 14 days</div></div>
+        <div class="stat"><div class="n">₹1.6L</div><div class="l">Revenue booked</div><div class="d">deposits received</div></div>
+      </div>
+      <div class="panel" style="margin-bottom:2rem;">
+        <div class="panel-head"><h3>Bookings</h3><span style="font-size:.85rem;color:var(--bark-soft);">Newest first</span></div>
+        <table>
+          <thead><tr><th>Guest</th><th>Package</th><th>Dates</th><th>Guests</th><th>Status</th></tr></thead>
+          <tbody id="bookingsBody">
+            <tr><td>Aarav Mehta</td><td>Overnight Stay</td><td>12–13 Dec</td><td>10</td><td><span class="pill confirmed">Confirmed</span></td></tr>
+            <tr><td>Deshmukh family</td><td>Overnight Stay</td><td>24–25 Dec</td><td>14</td><td><span class="pill confirmed">Confirmed</span></td></tr>
+            <tr><td>Rohan Kapoor</td><td>Day Out</td><td>7 Dec</td><td>12</td><td><span class="pill pending">Deposit due</span></td></tr>
+            <tr><td>Imran Shaikh</td><td>Overnight Stay</td><td>2–3 Jan</td><td>8</td><td><span class="pill pending">Deposit due</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Recent enquiries</h3></div>
+        <table>
+          <thead><tr><th>Name</th><th>Contact</th><th>Note</th></tr></thead>
+          <tbody id="enquiryBody">
+            <tr><td>Priya Nair</td><td>priya@email.com</td><td>Birthday day-out, late Jan, ~12 guests</td></tr>
+            <tr><td>Sahil &amp; friends</td><td>+91 98••• •••21</td><td>Overnight for a weekend in March</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#home" data-link style="display:inline-flex;">
+          <img class="mark" data-img="logo" alt="Aniket Farmhouse logo" />
+          <span class="name">Aniket Farmhouse<small>Pool · Garden · Stay</small></span>
+        </a>
+        <p>A green farmhouse with a pool — take the whole place for a day or a night.</p>
+        <p style="font-size:.92rem;"><a href="https://www.instagram.com/aniket_farms/" target="_blank" rel="noopener" style="color:var(--honey);">@aniket_farms</a> &nbsp;·&nbsp; <a href="tel:+919309973567" style="color:rgba(246,241,230,.8);">+91 93099 73567</a></p>
+      </div>
+      <div class="foot-col"><h5>Explore</h5><a href="#overview" data-link>Overview</a><a href="#pricing" data-link>Pricing &amp; Packages</a><a href="#contact" data-link>Contact</a></div>
+      <div class="foot-col"><h5>Your stay</h5><a href="#login" data-link>Sign in</a><a href="#signup" data-link>Create account</a><a href="#book" data-link>Book a stay</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Aniket Farmhouse — demo website. Some content &amp; pricing are placeholders.</span>
+      <span>Contact: Aniket Patil · +91 93099 73567</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var IMG = {"logo": "images/logo.png", "b": "images/b.jpg", "c": "images/c.jpg", "d": "images/d.jpg", "e": "images/e.jpg", "f": "images/f.jpg", "g": "images/g.jpg", "h": "images/h.jpg", "i": "images/i.jpg"};
+
+/* ===================================================================
+   BACKEND ENDPOINT
+   Paste your deployed Google Apps Script Web App URL between the quotes.
+   It looks like: https://script.google.com/macros/s/AKfy..../exec
+   Leave it empty ("") to keep the browser-only demo behaviour.
+=================================================================== */
+var API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz2Ke0i7UVfkeK0vCFyuQI93SUwyqCOzGvyvJPduGfShGdi7V7wllmknjzNop3Qrvs7/exec";
+
+(function(){
+  "use strict";
+  var LIVE = !!API_ENDPOINT;
+
+  function paintImages(){
+    document.querySelectorAll('[data-img]').forEach(function(el){ var k=el.getAttribute('data-img'); if(IMG[k]){ el.src=IMG[k]; } });
+    document.querySelectorAll('[data-bg]').forEach(function(el){ var k=el.getAttribute('data-bg'); if(IMG[k]){ el.style.backgroundImage="url("+IMG[k]+")"; } });
+  }
+
+  /* demo-only accounts (used when no endpoint is connected) */
+  var users = [
+    { name:"Admin", email:"admin@aniketfarm.demo", phone:"", pass:"demo1234", role:"admin" },
+    { name:"Guest", email:"guest@aniketfarm.demo", phone:"", pass:"demo1234", role:"client" }
+  ];
+  var state = { user:null };
+  var PAGES = ["home","overview","pricing","contact","login","signup","book","admin"];
+  var GATED = { book:"client", admin:"admin" };
+  var pendingAfterLogin = null;
+
+  function $(s,ctx){ return (ctx||document).querySelector(s); }
+  function $all(s,ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(s)); }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validPhone(v){ return v.replace(/\D/g,"").length>=10; }
+  function setField(el, ok){ var f=el.closest(".field"); if(f){ f.classList.toggle("invalid", !ok); } return ok; }
+  function notice(el, type, msg){ el.className="notice "+type; el.textContent=msg; }
+  function clearNotice(el){ el.className="notice"; el.textContent=""; }
+  function money(n){ return "₹"+Number(n).toLocaleString("en-IN"); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* POST JSON to the Apps Script endpoint (text/plain avoids a CORS preflight) */
+  function api(action, payload){
+    return fetch(API_ENDPOINT, {
+      method:"POST",
+      body: JSON.stringify(Object.assign({action:action}, payload))
+    }).then(function(r){ return r.json(); });
+  }
+
+  function currentHash(){ var h=(location.hash||"#home").replace("#",""); return PAGES.indexOf(h)>=0 ? h : "home"; }
+
+  function render(){
+    var page = currentHash();
+    var need = GATED[page];
+    if(need){
+      if(!state.user){ pendingAfterLogin = page; location.hash="login"; return; }
+      if(need==="admin" && state.user.role!=="admin"){ location.hash="book"; return; }
+    }
+    $all(".view").forEach(function(v){ v.classList.remove("active"); });
+    var view = $("#view-"+page); if(view){ view.classList.add("active"); }
+    $all("nav.links a").forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")==="#"+page); });
+    $("#nav").classList.remove("open");
+    window.scrollTo(0,0);
+    syncNavAuth();
+  }
+
+  function syncNavAuth(){
+    var box = $("#navAuth"); box.innerHTML = "";
+    $all('nav.links a[data-auth]').forEach(function(a){
+      var role = a.getAttribute("data-auth");
+      var ok = state.user && (role==="client" ? true : state.user.role==="admin");
+      a.style.display = ok ? "" : "none";
+    });
+    if(state.user){
+      var hi = document.createElement("span");
+      hi.style.cssText="color:rgba(246,241,230,.78);font-size:.92rem;margin-right:.3rem;";
+      hi.textContent = (state.user.role==="admin"?"Admin · ":"") + String(state.user.name).split(" ")[0];
+      var out = document.createElement("button");
+      out.className="btn btn-ghost"; out.textContent="Log out";
+      out.onclick=function(){ state.user=null; location.hash="home"; render(); };
+      box.appendChild(hi); box.appendChild(out);
+    } else {
+      var login = document.createElement("a");
+      login.className="btn btn-ghost"; login.href="#login"; login.textContent="Log in"; login.setAttribute("data-link","");
+      var signup = document.createElement("a");
+      signup.className="btn btn-primary"; signup.href="#signup"; signup.textContent="Sign up"; signup.setAttribute("data-link","");
+      box.appendChild(login); box.appendChild(signup);
+    }
+  }
+
+  function afterAuth(user){
+    state.user = { name:user.name, email:user.email, role:user.role||"client" };
+    var dest = pendingAfterLogin || (state.user.role==="admin" ? "admin" : "book");
+    pendingAfterLogin = null;
+    location.hash = dest; render();
+  }
+
+  /* ---------- LOGIN ---------- */
+  function doLogin(){
+    var emailEl=$("#l-email"), passEl=$("#l-pass"), btn=$("#loginSubmit"), nEl=$("#loginNotice"), ok=true;
+    ok = setField(emailEl, validEmail(emailEl.value.trim())) && ok;
+    ok = setField(passEl, passEl.value.length>0) && ok;
+    if(!ok){ clearNotice(nEl); return; }
+    var email=emailEl.value.trim(), pass=passEl.value;
+    if(!LIVE){
+      var u = users.find(function(x){ return x.email.toLowerCase()===email.toLowerCase() && x.pass===pass; });
+      if(!u){ notice(nEl,"bad","We couldn't match that email and password. Try the demo accounts shown above."); return; }
+      clearNotice(nEl); afterAuth(u); return;
+    }
+    btn.disabled=true; notice(nEl,"info","Signing you in…");
+    api("login",{email:email,password:pass}).then(function(r){
+      btn.disabled=false;
+      if(r && r.ok){ clearNotice(nEl); afterAuth(r); }
+      else { notice(nEl,"bad",(r&&r.error)||"Sign in failed."); }
+    }).catch(function(){ btn.disabled=false; notice(nEl,"bad","Couldn't reach the server. Check the endpoint URL and that the web app is deployed for 'Anyone'."); });
+  }
+
+  /* ---------- SIGNUP ---------- */
+  function doSignup(){
+    var nameEl=$("#s-name"), phoneEl=$("#s-phone"), emailEl=$("#s-email"), passEl=$("#s-pass"), btn=$("#signupSubmit"), nEl=$("#signupNotice"), ok=true;
+    ok = setField(nameEl, nameEl.value.trim().length>1) && ok;
+    ok = setField(phoneEl, validPhone(phoneEl.value)) && ok;
+    ok = setField(emailEl, validEmail(emailEl.value.trim())) && ok;
+    ok = setField(passEl, passEl.value.length>=8) && ok;
+    if(!ok){ clearNotice(nEl); return; }
+    var payload={ name:nameEl.value.trim(), phone:phoneEl.value.trim(), email:emailEl.value.trim(), password:passEl.value };
+    if(!LIVE){
+      if(users.some(function(x){ return x.email.toLowerCase()===payload.email.toLowerCase(); })){ notice(nEl,"bad","An account with that email already exists in this demo. Try signing in."); return; }
+      var u={ name:payload.name, email:payload.email, phone:payload.phone, pass:payload.password, role:"client" };
+      users.push(u); clearNotice(nEl); afterAuth(u); return;
+    }
+    btn.disabled=true; notice(nEl,"info","Creating your account…");
+    api("signup",payload).then(function(r){
+      btn.disabled=false;
+      if(r && r.ok){ clearNotice(nEl); afterAuth(r); }
+      else { notice(nEl,"bad",(r&&r.error)||"Sign up failed."); }
+    }).catch(function(){ btn.disabled=false; notice(nEl,"bad","Couldn't reach the server. Check the endpoint URL and deployment."); });
+  }
+
+  /* ---------- FORGOT ---------- */
+  function showForgot(show){ $("#loginForm").style.display = show?"none":""; $("#forgotPanel").style.display = show?"":"none"; clearNotice($("#loginNotice")); }
+  function doForgot(){
+    var fEl=$("#f-email"), nEl=$("#loginNotice");
+    if(!setField(fEl, validEmail(fEl.value.trim()))) return;
+    var email=fEl.value.trim();
+    var done=function(){ showForgot(false); notice(nEl,"ok","If an account exists for "+email+", we'll help you reset it. (Password reset is handled manually for now.)"); fEl.value=""; };
+    if(!LIVE){ done(); return; }
+    api("forgot",{email:email}).then(done).catch(done);
+  }
+
+  /* ---------- CONTACT ---------- */
+  function doContact(){
+    var n=$("#c-name"), e=$("#c-email"), p=$("#c-phone"), m=$("#c-msg"), btn=$("#contactSubmit"), nEl=$("#contactNotice"), ok=true;
+    ok=setField(n,n.value.trim().length>1)&&ok;
+    ok=setField(e,validEmail(e.value.trim()))&&ok;
+    ok=setField(p,validPhone(p.value))&&ok;
+    ok=setField(m,m.value.trim().length>3)&&ok;
+    if(!ok){ clearNotice(nEl); return; }
+    var payload={ name:n.value.trim(), email:e.value.trim(), phone:p.value.trim(), message:m.value.trim() };
+    addEnquiryRow(payload);
+    var clear=function(){ n.value=e.value=p.value=m.value=""; };
+    if(!LIVE){ notice(nEl,"ok","Thanks — your enquiry is in. We'll be in touch with dates and directions."); clear(); return; }
+    btn.disabled=true;
+    api("contact",payload).then(function(r){ btn.disabled=false; notice(nEl,"ok","Thanks — your enquiry is in. We'll be in touch with dates and directions."); clear(); })
+      .catch(function(){ btn.disabled=false; notice(nEl,"bad","Couldn't send your enquiry. Please call or WhatsApp us instead."); });
+  }
+  function addEnquiryRow(d){
+    var body=$("#enquiryBody"); var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+esc(d.name)+"</td><td>"+esc(d.email)+"</td><td>"+esc(d.message.slice(0,60))+"</td>";
+    body.insertBefore(tr, body.firstChild);
+  }
+
+  /* ---------- BOOKING ---------- */
+  function pkgRate(){ return parseInt($("#b-pkg").value.split("|")[1],10); }
+  function pkgName(){ return $("#b-pkg").value.split("|")[0]; }
+  function isDayOut(){ return pkgName()==="Day Out"; }
+  function nights(){ var a=$("#b-in").value, b=$("#b-out").value; if(!a||!b) return 0; var d=(new Date(b)-new Date(a))/(1000*60*60*24); return d>0?d:0; }
+
+  function applyPkgMode(){
+    var dayout=isDayOut();
+    $("#inLabel").textContent = dayout ? "Date" : "Check in";
+    $("#coField").style.display = dayout ? "none" : "";
+    $("#dateRow").style.gridTemplateColumns = dayout ? "1fr" : "1fr 1fr";
+    updateSummary();
+  }
+  function updateSummary(){
+    $("#sum-guest").textContent = state.user ? state.user.name : "—";
+    $("#sum-pkg").textContent = pkgName();
+    if(isDayOut()){
+      $("#sum-row-label").textContent = "Date";
+      $("#sum-nights").textContent = $("#b-in").value ? new Date($("#b-in").value).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "—";
+      $("#sum-rate").textContent = money(pkgRate())+" / day";
+      $("#sum-total").textContent = money(pkgRate());
+    } else {
+      var n=nights();
+      $("#sum-row-label").textContent = "Nights";
+      $("#sum-nights").textContent = n? n+" night"+(n>1?"s":"") : "—";
+      $("#sum-rate").textContent = money(pkgRate())+" / night";
+      $("#sum-total").textContent = n? money(pkgRate()*n) : "—";
+    }
+  }
+  function doBook(){
+    var inEl=$("#b-in"), outEl=$("#b-out"), gEl=$("#b-guests"), btn=$("#bookSubmit"), nEl=$("#bookNotice"), ok=true;
+    ok=setField(inEl, !!inEl.value)&&ok;
+    if(!isDayOut()){ ok=setField(outEl, !!outEl.value && nights()>0)&&ok; }
+    var g=parseInt(gEl.value,10);
+    ok=setField(gEl, g>=1 && g<=30)&&ok;
+    if(!ok){ clearNotice(nEl); return; }
+
+    var n = isDayOut()?1:nights();
+    var total = isDayOut()?pkgRate():pkgRate()*n;
+    var payload={
+      name:state.user?state.user.name:"", email:state.user?state.user.email:"", phone:state.user?state.user.phone||"":"",
+      package:pkgName(), checkin:inEl.value, checkout:isDayOut()?"":outEl.value,
+      guests:g, nights:isDayOut()?"":n, total:total, notes:$("#b-notes").value.trim()
+    };
+    addBookingRow(payload, isDayOut());
+    var okMsg = isDayOut()
+      ? "Request received for a day out on "+new Date(inEl.value).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" — estimated "+money(total)+"."
+      : "Request received for "+n+" night"+(n>1?"s":"")+" — estimated "+money(total)+".";
+
+    if(!LIVE){ notice(nEl,"ok",okMsg+" (Demo — nothing is really sent.)"); window.scrollTo(0,0); return; }
+    btn.disabled=true; notice(nEl,"info","Sending your request…");
+    api("book",payload).then(function(r){
+      btn.disabled=false;
+      if(r && r.ok){ notice(nEl,"ok",okMsg+" Reference: "+(r.bookingId||"—")+". We'll confirm by phone or WhatsApp."); }
+      else { notice(nEl,"bad",(r&&r.error)||"Couldn't save your booking. Please call or WhatsApp us."); }
+      window.scrollTo(0,0);
+    }).catch(function(){ btn.disabled=false; notice(nEl,"bad","Couldn't reach the server. Please call or WhatsApp us."); window.scrollTo(0,0); });
+  }
+  function addBookingRow(d, dayout){
+    var body=$("#bookingsBody"); var tr=document.createElement("tr");
+    var fmt=function(x){ return new Date(x).toLocaleDateString("en-IN",{day:"numeric",month:"short"}); };
+    var dates = dayout ? fmt(d.checkin) : fmt(d.checkin)+"–"+fmt(d.checkout);
+    tr.innerHTML="<td>"+esc(d.name||"Guest")+"</td><td>"+esc(d.package)+"</td><td>"+dates+"</td><td>"+d.guests+"</td><td><span class='pill new'>New request</span></td>";
+    body.insertBefore(tr, body.firstChild);
+  }
+
+  function wire(){
+    paintImages();
+    if(LIVE){
+      var ln=$("#loginModeNote"), sn=$("#signupModeNote");
+      if(ln) ln.innerHTML="<b>Connected</b> — sign in with an account you created here.";
+      if(sn) sn.innerHTML="<b>Connected</b> — your account is saved to the farmhouse's records.";
+    }
+    $all('[data-pkg]').forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var p=btn.getAttribute("data-pkg"), sel=$("#b-pkg");
+        $all("option",sel).forEach(function(o){ if(o.value.indexOf(p)===0){ o.selected=true; } });
+        applyPkgMode();
+      });
+    });
+    $("#menuToggle").addEventListener("click", function(){ $("#nav").classList.toggle("open"); });
+    $("#loginSubmit").addEventListener("click", doLogin);
+    $("#l-pass").addEventListener("keydown", function(e){ if(e.key==="Enter") doLogin(); });
+    $("#signupSubmit").addEventListener("click", doSignup);
+    $("#contactSubmit").addEventListener("click", doContact);
+    $("#bookSubmit").addEventListener("click", doBook);
+    $("#forgotLink").addEventListener("click", function(e){ e.preventDefault(); showForgot(true); });
+    $("#backToLogin").addEventListener("click", function(e){ e.preventDefault(); showForgot(false); });
+    $("#forgotSubmit").addEventListener("click", doForgot);
+    $("#b-pkg").addEventListener("change", applyPkgMode);
+    ["#b-in","#b-out","#b-guests"].forEach(function(s){ var el=$(s); if(el){ el.addEventListener("change", updateSummary); el.addEventListener("input", updateSummary); } });
+    function onScroll(){ $("#nav").classList.toggle("solid", window.scrollY>40 || currentHash()!=="home"); }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    window.addEventListener("hashchange", function(){ render(); onScroll(); if(currentHash()==="book") applyPkgMode(); });
+    syncNavAuth(); render(); onScroll(); applyPkgMode();
+  }
+
+  if(document.readyState!=="loading"){ wire(); } else { document.addEventListener("DOMContentLoaded", wire); }
+})();
+</script>
+</body>
+</html>
