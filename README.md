@@ -1,6 +1,6 @@
-# Aniket Farmhouse — 3-tier app
+# Aniket Farmhouse — 
 
-A faithful 3-tier rebuild of the original single-file `indexnew.html`:
+
 
 - **Frontend** — React (Vite). Node is the build/dev toolchain only, not a backend.
 - **Backend** — Java 21 + Spring Boot 3 (Maven), opens in Eclipse.
