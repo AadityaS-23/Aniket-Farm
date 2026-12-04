@@ -43,7 +43,7 @@ export default function Pricing({ active }) {
               <a className="btn btn-primary btn-block" href="#book" data-link="" data-pkg="Overnight Stay" data-rate="12000" onClick={() => setPkg("Overnight Stay|12000")}>Choose Overnight</a>
             </div>
           </div>
-          <p className="fineprint">Rates and guest limits above are placeholder demo figures — replace them with your real numbers. Day Out is a single-day booking; Overnight is charged per night. A deposit holds your dates; the balance is due on arrival.</p>
+          <p className="fineprint"> Day Out is a single-day booking; Overnight is charged per night. A deposit holds your dates; the balance is due on arrival.</p>
         </div>
       </section>
     </section>
